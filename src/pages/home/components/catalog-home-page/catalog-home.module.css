@@ -1,9 +1,8 @@
-/* catalog-homePage */
 .catalogList {
     margin-bottom: 60px;
     background-repeat: no-repeat;
     background-size: contain;
-    height: 960px;
+    min-height: 960px;
   }
   .catalogProductsTitle {
     margin-bottom: 60px;
