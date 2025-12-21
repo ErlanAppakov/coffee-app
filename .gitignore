@@ -31,6 +31,10 @@ server/dist/
 .env.local
 .env.*.local
 server/.env
+!server/.env.example
 
 # Data files (optional - можно раскомментировать если не хотите коммитить данные)
 # data/
+
+# Example env file (можно коммитить)
+server/.env.example

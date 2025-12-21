@@ -30,7 +30,7 @@
 ### 1. Клонирование репозитория
 
 ```bash
-git clone <ваш-репозиторий>
+git clone <url-вашего-репозитория>
 cd coffee-app
 ```
 
@@ -59,19 +59,22 @@ docker ps
 
 ### 4. Настройка переменных окружения
 
-Создайте файл `.env` в папке `server/`:
+Скопируйте файл `.env.example` в `.env`:
 
 ```bash
 cd server
 cp .env.example .env
 ```
 
-Отредактируйте `.env` файл:
+Файл `.env.example` уже содержит необходимые переменные. При необходимости отредактируйте `.env`:
 
 ```env
 MONGODB_URI=mongodb://127.0.0.1:27017/coffee-app
 PORT=5001
+NODE_ENV=development
 ```
+
+**Важно:** Файл `.env` не коммитится в репозиторий для безопасности. Используйте `.env.example` как шаблон.
 
 ### 5. Импорт данных в MongoDB
 
@@ -201,7 +204,48 @@ npm run update-password admin@millor.ru ваш_пароль
 
 ISC
 
+## 📚 Дополнительная документация
+
+- [MONGODB_SETUP.md](./MONGODB_SETUP.md) - Подробная инструкция по настройке MongoDB
+- [server/README.md](./server/README.md) - Документация по backend API
+
+## ⚠️ Важные замечания
+
+- Убедитесь, что Docker Desktop запущен перед запуском `docker-compose up -d`
+- Файл `.env` должен быть создан вручную в папке `server/`
+- После клонирования проекта обязательно выполните `npm install` в корне и в папке `server/`
+- Импорт данных (`npm run import`) нужно выполнить после первого запуска MongoDB
+
+## 🎯 Быстрый старт
+
+```bash
+# 1. Клонировать репозиторий
+git clone <ваш-репозиторий>
+cd coffee-app
+
+# 2. Установить зависимости
+npm install
+cd server && npm install && cd ..
+
+# 3. Запустить MongoDB
+docker-compose up -d
+
+# 4. Создать .env файл
+cd server
+cp .env.example .env
+cd ..
+
+# 5. Импортировать данные
+cd server && npm run import && cd ..
+
+# 6. Запустить backend (в одном терминале)
+cd server && npm run dev
+
+# 7. Запустить frontend (в другом терминале)
+npm run dev
+```
+
 ## 👤 Автор
 
-Ваше имя
+Coffee App Team
 
